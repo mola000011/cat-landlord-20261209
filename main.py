@@ -5,11 +5,11 @@ import os
 import sys
 
 LINE = (
-    "My cat is a tiny landlord who collects rent in sunlight, "
-    "inspects the flat at 4 a.m., and evicts me from my own chair "
-    "without notice."
+    "A grey landlord in a fur coat, my cat charges me one sunny "
+    "windowsill a day, audits my sleep at dawn, and repossesses "
+    "every chair I warm."
 )
-EXPECTED_CHARS = 133
+EXPECTED_CHARS = 137
 MAX_CHARS = 200
 OUTPUT_PATH = "/output/entry.txt"
 
@@ -30,6 +30,9 @@ def validate(line: str) -> None:
     for ch in line:
         if ord(ch) < 32 or ord(ch) == 127:
             raise ValueError(f"line contains control character U+{ord(ch):04X}")
+    for phrase in ("landlord", "windowsill", "repossesses"):
+        if phrase not in line:
+            raise ValueError(f"line must contain {phrase!r}")
 
 
 def main() -> int:
